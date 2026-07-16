@@ -1,17 +1,21 @@
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 
-function Clock() {
-  const [time, setTime] = useState(new Date());
+const Clock = () => {
+  const [time, setTime] = useState(new Date().toLocaleTimeString());
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTime(new Date());
+      setTime(new Date().toLocaleTimeString());
     }, 1000);
 
     return () => clearInterval(timer);
   }, []);
 
-  return <h4 className="mt-4">เวลาปัจจุบัน: {time.toLocaleTimeString()}</h4>;
-}
+  return (
+    <div>
+      <h4>เวลาปัจจุบัน: {time}</h4>
+    </div>
+  );
+};
 
 export default Clock;
